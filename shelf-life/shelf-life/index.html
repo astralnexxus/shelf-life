@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<meta name="theme-color" content="#1f4f4a">
+<title>Shelf Life</title>
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="style.css">
+<script type="importmap">
+{ "imports": { "three": "./lib/three.module.min.js" } }
+</script>
+</head>
+<body>
+
+<div id="menu">
+  <div class="panel">
+    <h1 id="title">Shelf Life</h1>
+    <p class="sub">Run a little corner store. Solo or with up to 3 friends.</p>
+
+    <div id="start">
+      <label class="field">Your name
+        <input id="name" maxlength="14" autocomplete="off" spellcheck="false">
+      </label>
+      <button id="solo" class="big">Play solo</button>
+      <div class="split">
+        <button id="host">Host online</button>
+        <div class="join">
+          <input id="code" maxlength="5" placeholder="CODE" autocomplete="off" spellcheck="false">
+          <button id="join">Join</button>
+        </div>
+      </div>
+    </div>
+
+    <div id="ready" hidden>
+      <div id="room"></div>
+      <button id="vr" class="big">Enter VR</button>
+      <p id="novr" class="note" hidden>No headset found. Open this page in the Meta Quest browser to play in VR.</p>
+      <button id="flat">Play on this screen</button>
+      <button id="leave" class="ghost">Leave</button>
+    </div>
+
+    <p id="status"></p>
+
+    <details>
+      <summary>How to play</summary>
+      <ol>
+        <li>Order boxes of stock on the computer behind the counter.</li>
+        <li>Grab a box, point it at a shelf and pull the trigger to stock it.</li>
+        <li>Set your prices. Too high and people won't buy.</li>
+        <li>Flip the sign by the window (or use the computer) to open.</li>
+        <li>Scan what customers bring to the counter before they lose patience.</li>
+        <li>Level up to unlock new stock, buy more shelves, hire help.</li>
+      </ol>
+      <table>
+        <tr><th></th><th>Quest</th><th>Keyboard</th></tr>
+        <tr><td>Move</td><td>left stick</td><td>WASD</td></tr>
+        <tr><td>Turn</td><td>right stick</td><td>mouse</td></tr>
+        <tr><td>Grab / drop</td><td>grip</td><td>E or right click</td></tr>
+        <tr><td>Use / stock / press</td><td>trigger</td><td>left click</td></tr>
+      </table>
+      <p class="note">Your shop saves on this device. Online games use the host's shop.</p>
+    </details>
+
+    <div class="foot">
+      <label><input type="checkbox" id="smooth"> smooth turning</label>
+      <button id="reset" class="link">reset save</button>
+    </div>
+  </div>
+</div>
+
+<div id="hud" hidden>
+  <div id="stats"><b id="hud-money"></b><span id="hud-time"></span><span id="hud-open"></span></div>
+  <div id="room-tag"></div>
+  <div id="cross"></div>
+  <div id="tip"></div>
+</div>
+
+<div id="toast" hidden></div>
+
+<div id="paused" hidden>
+  <div class="panel small">
+    <h2>Paused</h2>
+    <p class="note">Online games keep going while you're here.</p>
+    <button id="resume" class="big">Keep playing</button>
+    <button id="tomenu" class="ghost">Menu</button>
+  </div>
+</div>
+
+<script type="module" src="src/main.js"></script>
+</body>
+</html>
